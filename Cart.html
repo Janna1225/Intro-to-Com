@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart — Timeless</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.header-container {
+    background-color: rgba(18, 39, 69, 1);
+    padding: 0 70px;
+    height: 105px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-container h1 {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-item a {
+    display: block;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.nav-item a:hover {
+    opacity: 0.8;
+}
+
+/* Cart container */
+.cart-container {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    align-items: stretch;
+}
+
+/* Left side - Cart items */
+.cart-left {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.cart-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111;
+}
+
+.cart-header-labels {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 20px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 200px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 16px;
+    border-radius: 12px;
+    background: #fafafa;
+    transition: background 0.2s;
+}
+
+.cart-item:hover {
+    background: #f5f5f5;
+}
+
+.item-product {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.item-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e0e0e0;
+    flex-shrink: 0;
+}
+
+.item-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #111;
+}
+
+.item-remove {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.item-remove:hover {
+    color: #e74c3c;
+}
+
+.item-size {
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.qty-btn:hover {
+    background: #f0f0f0;
+}
+
+.qty-value {
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+}
+
+.item-total {
+    text-align: right;
+    font-weight: 700;
+    font-size: 16px;
+    color: #111;
+}
+
+.cart-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.continue-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    padding: 12px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.continue-btn:hover {
+    background: #f5f5f5;
+    border-color: #aaa;
+}
+
+/* Right side - Payment Info */
+.payment-panel {
+    background: #2c3e50;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.payment-method {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.payment-method:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.4);
+}
+
+.payment-method.active {
+    background: rgba(255,255,255,0.2);
+    border-color: #fff;
+}
+
+.form-section {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.form-input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3498db;
+    background: rgba(255,255,255,0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 16px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: background 0.2s;
+}
+
+.checkout-btn:hover {
+    background: #2980b9;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .cart-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        padding: 0 20px;
+        height: 80px;
+    }
+    
+    .cart-container {
+        padding: 0 20px;
+        margin: 40px auto;
+    }
+    
+    .cart-left {
+        padding: 20px;
+    }
+    
+    .cart-header-labels {
+        display: none;
+    }
+    
+    .cart-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .item-product {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .item-size,
+    .item-total {
+        text-align: left;
+    }
+    
+    .payment-panel {
+        padding: 24px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-container">
+        <h1>TIMELESS</h1>
+        <ul class="nav-links">
+            <li class="nav-item"><a href="index.html">Home</a></li>
+            <li class="nav-item"><a href="Collections.html">Collections</a></li>
+            <li class="nav-item"><a href="Contact.html">Contact</a></li>
+            <li class="nav-item"><a href="Cart.html">Cart</a></li>
+        </ul>
+    </div>
+</header>
+
+<main class="cart-container">
+    <!-- Left side - Cart items -->
+    <section class="cart-left">
+        <div class="cart-header">
+            <h1 class="cart-title">Shopping Cart.</h1>
+        </div>
+
+        <div class="cart-header-labels">
+            <div>Product</div>
+            <div style="text-align:center;">Size</div>
+            <div style="text-align:center;">Quantity</div>
+            <div style="text-align:right;">Total Price</div>
+        </div>
+
+        <div class="cart-items">
+            <p style="text-align:center;padding:40px;color:#999;">Your cart is empty. <a href="Collections.html" style="color:#3498db;">Continue shopping</a></p>
+        </div>
+
+        <div class="cart-footer">
+            <a href="Collections.html" class="continue-btn">
+                ← Continue Shopping
+            </a>
+        </div>
+    </section>
+
+    <!-- Right side - Payment Info -->
+    <aside class="payment-panel">
+        <h2 class="payment-title">Payment Info.</h2>
+
+        <div class="form-section">
+            <div class="form-label">Payment Methods</div>
+            <div class="payment-methods">
+                <button class="payment-method active">
+                    💳 Card
+                </button>
+                <button class="payment-method">
+                    PayPal
+                </button>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <label class="form-label" for="cardName">Name On Card</label>
+            <input class="form-input" type="text" id="cardName" placeholder="Omsim Mismo">
+        </div>
+
+        <div class="form-section">
+            <label class="form-label" for="cardNumber">Card Number</label>
+            <input class="form-input" type="text" id="cardNumber" placeholder="5126 - 5987 - 2214 - 1542">
+        </div>
+
+        <div class="form-row">
+            <div>
+                <label class="form-label" for="expiry">Expiration Date</label>
+                <input class="form-input" type="text" id="expiry" placeholder="09/24">
+            </div>
+            <div>
+                <label class="form-label" for="cvv">CVV</label>
+                <input class="form-input" type="text" id="cvv" placeholder="123">
+            </div>
+        </div>
+
+        <div style="margin-top:32px;">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span>$0</span>
+            </div>
+            <div class="summary-total">
+                <span>Total:</span>
+                <span>$0.00</span>
+            </div>
+        </div>
+
+        <button class="checkout-btn">Check Out</button>
+    </aside>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load cart from localStorage
+    loadCartFromStorage();
+    
+    function loadCartFromStorage() {
+        const cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+        const cartItemsContainer = document.querySelector('.cart-items');
+        
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p style="text-align:center;padding:40px;color:#999;">Your cart is empty. <a href="Collections.html" style="color:#3498db;">Continue shopping</a></p>';
+            updateTotals();
+            return;
+        }
+        
+        // Clear existing items
+        cartItemsContainer.innerHTML = '';
+        
+        // Add each item from localStorage
+        cart.forEach((product, index) => {
+            const cartItem = document.createElement('article');
+            cartItem.className = 'cart-item';
+            cartItem.setAttribute('data-index', index);
+            
+            cartItem.innerHTML = `
+                <div class="item-product">
+                    <div class="item-thumb">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">${product.name}</div>
+                        <button class="item-remove">✕ Remove</button>
+                    </div>
+                </div>
+                <div class="item-size">${product.size}</div>
+                <div class="item-quantity">
+                    <button class="qty-btn minus">−</button>
+                    <span class="qty-value">${product.quantity}</span>
+                    <button class="qty-btn plus">+</button>
+                </div>
+                <div class="item-total">${product.price}</div>
+            `;
+            
+            cartItemsContainer.appendChild(cartItem);
+        });
+        
+        // Attach event listeners to new items
+        attachCartEventListeners();
+        updateTotals();
+    }
+    
+    function attachCartEventListeners() {
+        const cartItems = document.querySelectorAll('.cart-item');
+        
+        cartItems.forEach((item) => {
+            const minusBtn = item.querySelector('.qty-btn.minus');
+            const plusBtn = item.querySelector('.qty-btn.plus');
+            const qtyValue = item.querySelector('.qty-value');
+            const itemTotalElement = item.querySelector('.item-total');
+            const removeBtn = item.querySelector('.item-remove');
+            const itemIndex = parseInt(item.getAttribute('data-index'));
+            
+            // Get base price
+            const priceText = itemTotalElement.textContent.replace('$', '').replace(',', '');
+            const qty = parseInt(qtyValue.textContent);
+            const basePrice = parseFloat(priceText) / qty;
+            
+            // Decrease quantity
+            minusBtn.addEventListener('click', function() {
+                let cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+                let currentQty = cart[itemIndex].quantity;
+                
+                if (currentQty > 1) {
+                    currentQty--;
+                    cart[itemIndex].quantity = currentQty;
+                    qtyValue.textContent = currentQty;
+                    
+                    const newTotal = (basePrice * currentQty).toFixed(2);
+                    itemTotalElement.textContent = `$${newTotal}`;
+                    
+                    localStorage.setItem('timelessCart', JSON.stringify(cart));
+                    updateTotals();
+                }
+            });
+            
+            // Increase quantity
+            plusBtn.addEventListener('click', function() {
+                let cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+                let currentQty = cart[itemIndex].quantity;
+                
+                currentQty++;
+                cart[itemIndex].quantity = currentQty;
+                qtyValue.textContent = currentQty;
+                
+                const newTotal = (basePrice * currentQty).toFixed(2);
+                itemTotalElement.textContent = `$${newTotal}`;
+                
+                localStorage.setItem('timelessCart', JSON.stringify(cart));
+                updateTotals();
+            });
+            
+            // Remove item
+            removeBtn.addEventListener('click', function() {
+                if (confirm('Remove this item from cart?')) {
+                    let cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+                    cart.splice(itemIndex, 1);
+                    localStorage.setItem('timelessCart', JSON.stringify(cart));
+                    loadCartFromStorage();
+                }
+            });
+        });
+    }
+    
+    function updateTotals() {
+        const cartItems = document.querySelectorAll('.cart-item');
+        let subtotal = 0;
+        
+        cartItems.forEach(item => {
+            const totalElement = item.querySelector('.item-total');
+            if (totalElement) {
+                const itemTotal = parseFloat(totalElement.textContent.replace('$', '').replace(',', ''));
+                subtotal += itemTotal;
+            }
+        });
+        
+        const shipping = 0;
+        const total = subtotal + shipping;
+        
+        document.querySelector('.summary-row:nth-of-type(1) span:last-child').textContent = `$${subtotal.toFixed(2)}`;
+        document.querySelector('.summary-row:nth-of-type(2) span:last-child').textContent = `$${shipping.toFixed(2)}`;
+        document.querySelector('.summary-total span:last-child').textContent = `$${total.toFixed(2)}`;
+    }
+    
+    // Payment method toggle
+    const paymentMethods = document.querySelectorAll('.payment-method');
+    paymentMethods.forEach(method => {
+        method.addEventListener('click', function() {
+            paymentMethods.forEach(m => m.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    
+    // Checkout button
+    const checkoutBtn = document.querySelector('.checkout-btn');
+    checkoutBtn.addEventListener('click', function() {
+        const cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+        
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            return;
+        }
+        
+        const cardName = document.getElementById('cardName').value;
+        const cardNumber = document.getElementById('cardNumber').value;
+        const expiry = document.getElementById('expiry').value;
+        const cvv = document.getElementById('cvv').value;
+        
+        if (!cardName || !cardNumber || !expiry || !cvv) {
+            alert('Please fill in all payment information');
+            return;
+        }
+        
+        const total = document.querySelector('.summary-total span:last-child').textContent;
+        alert(`Order placed successfully!\nTotal: ${total}\nThank you for your purchase!`);
+        
+        // Clear cart after checkout
+        localStorage.removeItem('timelessCart');
+        loadCartFromStorage();
+    });
+});
+</script>
+</body>
+</html>

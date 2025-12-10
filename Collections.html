@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Timeless</title>
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+    overflow-x: hidden;
+}
+
+.header-container {
+    background-color: rgba(18, 39, 69, 1);
+    padding: 0 70px;
+    height: 105px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header-container h1 {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-item a {
+    display: block;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.nav-item a:hover {
+    opacity: 0.8;
+}
+.Our-Collections {
+  position: relative;
+  margin: 0;
+  padding: 60px 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+  overflow: visible;
+}
+
+.Our-Collections::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  top: -60px;
+  width: 520px;
+  height: 520px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(241,196,91,0.12), transparent 24%),
+    radial-gradient(circle at 75% 70%, rgba(52,152,219,0.08), transparent 24%);
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+}
+.Our-Collections::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  bottom: -40px;
+  width: 640px;
+  height: 320px;
+  background: linear-gradient(135deg, rgba(10,20,30,0.03), rgba(10,20,30,0));
+  transform: rotate(-6deg);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.collections-panel {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px 60px; 
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(12,18,25,0.05);
+  position: relative;
+  z-index: 2;
+}
+
+
+.collections-stripe {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 48px;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 6px, rgba(255,255,255,0) 6px 12px);
+  opacity: 0.28;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.Our-Collections h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: #111;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+.Our-Collections p {
+    margin: 0 0 18px;
+    color: #444;
+    font-size: 16px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Hide radio buttons */
+input[type="radio"] {
+    display: none !important;
+    opacity: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.filters { 
+    display:flex;
+    gap:10px; 
+    justify-content:center; 
+    flex-wrap:wrap; 
+    margin-bottom:24px;
+    position: relative;
+    z-index: 2;
+}
+
+.filter-btn {
+    background:#fff; 
+    border:1px solid rgba(16,24,32,0.06);
+    padding:8px 14px; 
+    border-radius:24px; 
+    cursor:pointer; 
+    font-size:13px;
+    color:#333;
+    box-shadow:0 4px 10px rgba(16,24,32,0.03);
+    transition:all .18s ease;
+}
+
+.filter-btn:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 22px rgba(16,24,32,0.06);
+}
+
+
+#filter-all:checked ~ .filters label[for="filter-all"],
+#filter-luxury:checked ~ .filters label[for="filter-luxury"],
+#filter-modern:checked ~ .filters label[for="filter-modern"],
+#filter-classic:checked ~ .filters label[for="filter-classic"],
+#filter-sport:checked ~ .filters label[for="filter-sport"] {
+    background:linear-gradient(90deg,#111, #222);
+    color:#fff;
+    border-color:transparent;
+    box-shadow:0 12px 30px rgba(17,24,39,0.18);
+}
+
+.collection-grid {
+    display:grid; 
+    grid-template-columns:repeat(4,1fr); 
+    gap:40px; 
+    align-items:start;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width:1400px) { 
+    .collection-grid { 
+        grid-template-columns:repeat(3,1fr);
+        gap:32px; 
+    }
+}
+
+@media (max-width:1000px) { 
+    .collection-grid { 
+        grid-template-columns:repeat(2,1fr);
+        gap:24px; 
+    }
+    .collections-panel {
+        padding: 28px 20px;
+    }
+}
+
+@media (max-width:600px) { 
+    .collection-grid { 
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+}
+
+.card { 
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbfb 100%);
+    border-radius:14px;
+    overflow:hidden; 
+    box-shadow:0 10px 22px rgba(12,18,25,0.06);
+    display:flex; 
+    flex-direction:column;
+    border: 1px solid rgba(16,24,32,0.03);
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 60px rgba(12,18,25,0.10);
+}
+
+.thumb { 
+    position: relative; 
+    height: 240px; 
+    overflow: hidden; 
+    background: linear-gradient(180deg,#f6f7f8,#f2f4f6);
+}
+
+.thumb img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+    transition: transform .35s ease; 
+}
+
+.card:hover .thumb img { 
+    transform: scale(1.04); 
+}
+
+.card-body {
+    padding: 16px 18px 20px; 
+}
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.view-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.view-row .view-details {
+  background: #000;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  display: inline-block;
+}
+
+.view-row .cart-small {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ddd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  text-decoration: none;
+  color: #111;
+}
+
+/* Filter logic */
+.card { display: flex; }
+
+#filter-all:checked ~ .collection-grid .card { 
+  display: flex; 
+}
+
+#filter-luxury:checked ~ .collection-grid .card { 
+  display: none; 
+}
+#filter-luxury:checked ~ .collection-grid .card[data-category="luxury"] { 
+  display: flex; 
+}
+
+#filter-modern:checked ~ .collection-grid .card {
+   display: none; 
+  }
+#filter-modern:checked ~ .collection-grid .card[data-category="modern"] { 
+  display: flex; 
+}
+
+#filter-classic:checked ~ .collection-grid .card { 
+  display: none; 
+}
+#filter-classic:checked ~ .collection-grid .card[data-category="classic"] { 
+  display: flex; 
+}
+
+#filter-sport:checked ~ .collection-grid .card { 
+  display: none; 
+}
+#filter-sport:checked ~ .collection-grid .card[data-category="sport"] { 
+  display: flex;
+ }
+
+/* Modal styles */
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+  z-index: 2000;
+}
+
+.modal-wrap:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-wrap.closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal {
+  width: min(920px, 94%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e6e6e6;
+  padding-bottom:8px;
+  margin-bottom:12px;
+}
+
+.modal-header h3 { 
+    margin:0; 
+    font-size:18px;
+}
+
+.modal-close { 
+    text-decoration:none; 
+    font-size:20px;
+    color:#333; 
+    padding:6px 10px;
+}
+
+.modal-body {
+    display:flex; 
+    gap:20px;
+    align-items:flex-start; 
+    flex-wrap:wrap;
+}
+
+.modal-image {
+    flex:0 0 48%; 
+    min-width:260px; 
+    height:320px; 
+    overflow:hidden; 
+    border-radius:8px; 
+    background:#f6f6f6;
+}
+
+.modal-image img {
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    display:block; 
+    border-radius:8px;
+}
+
+.modal-info {
+    flex:1 1 44%; 
+    min-width:260px; 
+    display:flex; 
+    flex-direction:column; 
+    gap:12px;
+}
+
+.modal-price {
+    font-weight:700; 
+    font-size:20px; 
+    color:#111;
+}
+
+.modal-desc {
+    color:#333; 
+    line-height:1.5; 
+    font-size:15px;
+}
+
+.modal-features {
+    margin:0; 
+    padding-left:18px; 
+    color:#222;
+}
+
+.modal-features li {
+    margin-bottom:8px;
+}
+
+.modal-add {
+  margin-top: 12px;
+  background:#000;
+  color:#fff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 24px;
+  font-size:16px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.size-selector {
+  margin: 16px 0;
+}
+
+.size-selector-label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.size-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size-option {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.size-option:hover {
+  border-color: #999;
+  transform: translateY(-2px);
+}
+
+.size-option.selected {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+@media (max-width:720px){
+  .modal-body { flex-direction:column; }
+  .modal-image, .modal-info { width:100%; height:auto; }
+}
+
+@media (max-width:900px) {
+  .Our-Collections::before, .Our-Collections::after { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-container">
+      <h1>TIMELESS</h1>
+      <ul class="nav-links">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="Collections.html">Collections</a></li>
+        <li class="nav-item"><a href="Contact.html">Contact</a></li>
+        <li class="nav-item"><a href="Cart.html">Cart</a></li>
+      </ul>
+    </div>
+</header>
+
+<main>
+<div class="Our-Collections" aria-labelledby="our-collection-heading">
+  <div class="collections-panel">
+    <div class="collections-stripe" aria-hidden="true"></div>
+
+    <h3 id="our-collection-heading">Our Collection</h3>
+    <p>Explore our carefully curated selection of timepieces.</p>
+
+    <!-- Radio inputs BEFORE collection-grid -->
+    <input type="radio" name="filter" id="filter-all" checked>
+    <input type="radio" name="filter" id="filter-luxury">
+    <input type="radio" name="filter" id="filter-modern">
+    <input type="radio" name="filter" id="filter-classic">
+    <input type="radio" name="filter" id="filter-sport">
+
+    <!-- Labels in filters div -->
+    <div class="filters" role="toolbar" aria-label="Filters">
+      <label for="filter-all" class="filter-btn">All</label>
+      <label for="filter-luxury" class="filter-btn">Luxury</label>
+      <label for="filter-modern" class="filter-btn">Modern</label>
+      <label for="filter-classic" class="filter-btn">Classic</label>
+      <label for="filter-sport" class="filter-btn">Sport</label>
+    </div>
+
+    <!-- Collection grid -->
+    <div class="collection-grid">
+      <!-- Luxury watches -->
+      <article class="card" data-category="luxury">
+        <div class="thumb"><img src="luxury-1.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Chronomaster Gold</div>
+            <div class="price">$1,400</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-1">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="luxury">
+        <div class="thumb"><img src="luxury-2.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Eclipse</div>
+            <div class="price">$1,899</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-3">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="luxury">
+        <div class="thumb"><img src="luxury-3.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Imperial</div>
+            <div class="price">$1,299</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-5">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="luxury">
+        <div class="thumb"><img src="luxury-4.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">AeroTech Skeleton</div>
+            <div class="price">$10,000</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-16">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Modern watches -->
+      <article class="card" data-category="modern">
+        <div class="thumb"><img src="modern-2.jpg" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Eclipse</div>
+            <div class="price">$1,756</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-2">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="modern">
+        <div class="thumb"><img src="modern-3.jpg" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Scaries: Vanguard</div>
+            <div class="price">$1,805</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-6">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="modern">
+        <div class="thumb"><img src="modern-4.jpg" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Apex Chrono X </div>
+            <div class="price">$1,200</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-7">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="modern">
+        <div class="thumb"><img src="modern-1.jpg" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Nova Watch X </div>
+            <div class="price">$1,900</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-17">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Classic watches -->
+      <article class="card" data-category="classic">
+        <div class="thumb"><img src="classic-1.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Aurelius</div>
+            <div class="price">$2,300</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-8">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="classic">
+        <div class="thumb"><img src="classic-2.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Vintage Leather Strap</div>
+            <div class="price">$720</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-9">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="classic">
+        <div class="thumb"><img src="classic-3.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Dress Watch Gold</div>
+            <div class="price">$1,850</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-10">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="classic">
+        <div class="thumb"><img src="classic-4.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Imperion</div>
+            <div class="price"> $1,500</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-14">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sport watches -->
+      <article class="card" data-category="sport">
+        <div class="thumb"><img src="sports-1.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">AURONEX PulseTrack Pro</div>
+            <div class="price">$1,258</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-12">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sport">
+        <div class="thumb"><img src="sports-2.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Titan Chrono X</div>
+            <div class="price">$1,150</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-13">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="sport">
+        <div class="thumb"><img src="sports-3.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Apex Digital Command</div>
+            <div class="price">$1,564</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-14">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+       <article class="card" data-category="sport">
+        <div class="thumb"><img src="sports-4.png" alt=""></div>
+        <div class="card-body">
+          <div class="title-row">
+            <div class="title">Vigilant Pro S7</div>
+            <div class="price">$1000</div>
+          </div>
+          <div class="view-row">
+            <a class="view-details" href="#modal-15">View Details</a>
+            <a class="cart-small" href="Cart.html">🛒</a>
+          </div>
+        </div>
+      </article>
+
+    </div> <!-- /.collection-grid -->
+  </div> <!-- /.collections-panel -->
+</div> <!-- /.Our-Collections -->
+
+<!-- All modals (properly separated) -->
+<div id="modal-1" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3> Chronomaster Gold</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="luxury-1.png" alt="Chronograph Diver"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,400</div>
+        <p class="modal-desc">Elegant gold-tone chronograph engineered for precision and style. Features a bold black dial, three-subdial layout, and durable metal construction ideal for everyday wear.</p>
+        <ul class="modal-features">
+          <li>100m Water Resistant</li>
+          <li>Chronograph Function</li>
+          <li>Unidirectional Rotating Bezel</li>
+          <li>Luminous Hands & Hour Markers</li>
+          <li>Gold-Tone Stainless Steel Case & Bracelet</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-2" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Eclipse</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="modern-2.jpg" alt="Eclipse"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,756</div>
+        <p class="modal-desc">Sleek minimalist smartwatch with a deep black finish, designed for modern performance and everyday elegance.</p>
+        <ul class="modal-features">
+          <li> AMOLED Touch Display</li>
+          <li> Heart Rate & Sleep Monitoring</li>
+          <li> Bluetooth Calling</li>
+          <li>Long Battery Life</li>
+          <li>LED Backlight</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-3" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Eclipse</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="luxury-2.png" alt="Vacheron Historiques"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,899</div>
+        <p class="modal-desc">A premium open-heart skeleton chronograph showcasing intricate mechanical craftsmanship. Designed with a polished stainless steel case and a refined black leather strap.</p>
+        <ul class="modal-features">
+          <li>Automatic Skeleton Movement</li>
+          <li>Chronograph Function</li>
+          <li>Sapphire Crystal</li>
+          <li>Leather Strap</li>
+          <li>50m Water Resistant</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-4" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Sports Digital Pro</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="3rd.jpg" alt="Sports Digital Pro"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,299</div>
+        <p class="modal-desc">Advanced sports watch with fitness tracking, GPS, and comprehensive health monitoring features.</p>
+        <ul class="modal-features">
+          <li>GPS Tracking</li>
+          <li>Heart Rate Monitor</li>
+          <li>50m Water Resistant</li>
+          <li>Multi-Sport Modes</li>
+          <li>30-Day Battery Life</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-5" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Imperial</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="luxury-3.png" alt="Royal Oak Classic"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,299</div>
+        <p class="modal-desc">A luxurious gold-tone timepiece featuring ornate engraved detailing, dual subdials, luminous hands, and a durable stainless steel case built for refined everyday wear.</p>
+        <ul class="modal-features">
+          <li>50m Water Resistant</li>
+          <li>Dual Subdial Function</li>
+          <li>Engraved Bezel Detailingl</li>
+          <li>Luminous Hands</li>
+          <li>Gold-Tone Stainless Steel Case & Bracelet</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-6" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Scaries: Vanguard</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="modern-3.jpg" alt="Scaries: Vanguard"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,805</div>
+        <p class="modal-desc">A sleek modern dive watch built with a bold black dial, rose-gold accents, and rugged stainless steel construction for stylish everyday wear and deep-water performance.</p>
+        <ul class="modal-features">
+          <li>Luminous Hands & Hour Markers</li>
+          <li>Sapphire Crystal Glass</li>
+          <li>Date Display</li>
+          <li>Stainless Steel Case</li>
+          <li>Swiss Quartz Movement</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-7" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Apex Chrono X</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="modern-4.jpg" alt="Urban Minimalist"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,200</div>
+        <p class="modal-desc">A bold modern chronograph engineered with precision timing, layered sub-dials, and a brushed stainless steel body for powerful everyday performance.</p>
+        <ul class="modal-features">
+          <li>200m Water Resistant</li>
+          <li>Chronograph Function</li>
+          <li>Luminous Hands</li>
+          <li>Date Display</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-8" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Aurelius</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="classic-1.png"></div>
+      <div class="modal-info">
+        <div class="modal-price">$2,300</div>
+        <p class="modal-desc">Elegant vintage-inspired timepiece featuring a polished gold-tone case, timeless numerals, and a refined leather strap. </p>
+        <ul class="modal-features">
+          <li>Gold-Tone Stainless Steel Case</li>
+          <li> Vintage Cream Dial with Guilloché Pattern</li>
+          <li> Small Seconds Subdial</li>
+          <li>Black Genuine Leather Strap</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-9" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Black Genuine Leather Strap</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="classic-2.png" alt="Vintage Leather Strap"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,800</div>
+        <p class="modal-desc">Refined dress watch with timeless Roman numeral styling, a clean enamel-style dial, and a polished stainless steel finish.</p>
+        <ul class="modal-features">
+          <li>Precision Quartz Movement</li>
+          <li>Roman Numeral Dial</li>
+          <li>Blued Steel Hands</li>
+          <li>Date Window Display</li>
+          <li>Stainless Steel Case</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-10" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Blue Hour Roman</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="classic-3.png" alt="Dress Watch Gold"></div>
+      <div class="modal-info">
+        <div class="modal-price">$2,400</div>
+        <p class="modal-desc">Elegant luxury timepiece with deep sunburst-blue dial, diamond-set bezel, and refined Roman numeral markers.</p>
+        <ul class="modal-features">
+          <li>Sapphire-Coated Crystal</li>
+          <li>Precision Quartz Movement</li>
+          <li>Diamond-Accented Bezel</li>
+          <li>Polished Stainless Steel Case</li>
+          <li> Premium Leather Strap</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-11" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Imperion</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="classic-4.png" alt="Imperion"></div>
+      <div class="modal-info">
+        <div class="modal-price"> $1,500</div>
+        <p class="modal-desc">Luxurious gold-tone chronograph crafted for refined precision and timeless elegance.</p>
+        <ul class="modal-features">
+          <li>Chronograph Function</li>
+          <li>Polished Gold-Tone Stainless Steel Case</li>
+          <li>Roman Numeral Dial</li>
+          <li> Scratch-Resistant</li>
+          <li> Luminous Hands</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-12" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>AURONEX PulseTrack Pro</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="sports-1.png" alt="Adventure Chrono"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,258</div>
+        <p class="modal-desc">Advanced multisport smartwatch engineered for performance, endurance, and precision tracking.</p>
+        <ul class="modal-features">
+          <li>Optical Heart-Rate Monitor</li>
+          <li>GPS & Route Mapping</li>
+          <li>Aero-Grade Alloy Case</li>
+          <li>Swim-Ready Water Resistance</li>
+          <li>Luminous Digital Display</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-13" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Titan Chrono X</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="sports-2.png" alt="Tactical Field Watch"></div>
+      <div class="modal-info">
+        <div class="modal-price">$880</div>
+        <p class="modal-desc">Advanced Multi-Function Chronograph with Rugged Design for High-Performance Sports</p>
+        <ul class="modal-features">
+          <li>200m Water Resistant</li>
+          <li>Multi-Function Chronograph</li>
+          <li>Rotating Bezel for Precision Timing</li>
+          <li>Luminous Hands for Low-Light Visibility</li>
+          <li>Durable Resin Case and Strap</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div id="modal-14" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Apex Digital Command</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="sports-3.png" alt="Apex Digital Command"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,564</div>
+        <p class="modal-desc">High-performance digital chronograph engineered for extreme conditions, featuring a rugged stainless steel build and advanced tactical-grade functionality.</p>
+        <ul class="modal-features">
+          <li>200m Water Resistant</li>
+          <li>Digital Chronograph Function</li>
+          <li>Reinforced Stainless Steel Bezel</li>
+          <li>High-Visibility Electro-Luminescent Display</li>
+          <li>Stainless Steel Case</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-15" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Vigilant Pro S7</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="sports-4.png"Imperion"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1000</div>
+        <p class="modal-desc">Advanced multisport smartwatch engineered for peak performance, combining rugged stainless steel durability with precision health-tracking </p>
+        <ul class="modal-features">
+          <li>100m Water Resistant</li>
+          <li>Polished Gold-Tone Stainless Steel Case</li>
+          <li>Advanced Heart Rate & Activity Tracking</li>
+          <li>Luminous Analog-Style Hands</li>
+          <li>Reinforced Stainless Steel Case</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-16" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>AeroTech Skeleton</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="luxury-4.png"Imperion"></div>
+      <div class="modal-info">
+        <div class="modal-price">$10,000</div>
+        <p class="modal-desc">A luxury skeletonized chronograph with a titanium case, visible movement, and superior mechanical precision.</p>
+        <ul class="modal-features">
+          <li>Automatic Movement</li>
+          <li>Skeletonized Dial with Visible Mechanics</li>
+          <li>Titanium and Ceramic Case</li>
+          <li>Flyback Chronograph Function</li>
+          <li>Power Reserve Indicator</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-17" class="modal-wrap">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Nova Watch X</h3>
+      <a href="#" class="modal-close">✕</a>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image"><img src="modern-1.jpg" alt="Imperion"></div>
+      <div class="modal-info">
+        <div class="modal-price">$1,900</div>
+        <p class="modal-desc">Professional-grade smartwatch with a sleek matte finish and durable construction. Designed for all-day wear and everyday versatility.</p>
+        <ul class="modal-features">
+          <li>High-Resolution Always-On Display</li>
+          <li>Fitness & Activity Tracking</li>
+          <li>Luminous Hands & Minimalist Analog Dial</li>
+          <li>Durable Alloy Case</li>
+          <li>Power Reserve Indicator</li>
+        </ul>
+        <div class="size-selector">
+          <label class="size-selector-label">Select Size:</label>
+          <div class="size-options">
+            <div class="size-option" data-size="S">S</div>
+            <div class="size-option" data-size="M">M</div>
+            <div class="size-option selected" data-size="L">L</div>
+            <div class="size-option" data-size="XL">XL</div>
+          </div>
+        </div>
+        <a class="modal-add" href="Cart.html">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+// Cart functionality for Collections page
+document.addEventListener('DOMContentLoaded', function() {
+    // Modal close functionality - prevent auto-scroll
+    const modalCloseButtons = document.querySelectorAll('.modal-close');
+    
+    modalCloseButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            const modalWrap = this.closest('.modal-wrap');
+            // Store current scroll position
+            const scrollY = window.scrollY;
+            // Add closing class to trigger fade out
+            modalWrap.classList.add('closing');
+            // After animation, remove hash and restore scroll
+            setTimeout(() => {
+                history.replaceState(null, null, window.location.pathname);
+                window.scrollTo(0, scrollY);
+            }, 200);
+        });
+    });
+    
+    // Size selector functionality
+    const sizeOptions = document.querySelectorAll('.size-option');
+    
+    sizeOptions.forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove selected class from all options in the same modal
+            const modal = this.closest('.modal');
+            modal.querySelectorAll('.size-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Add selected class to clicked option
+            this.classList.add('selected');
+        });
+    });
+    
+    // Get all "Add to Cart" buttons in modals
+    const addToCartButtons = document.querySelectorAll('.modal-add');
+    
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get product info from the modal
+            const modal = this.closest('.modal');
+            const productName = modal.querySelector('.modal-header h3').textContent;
+            const productPrice = modal.querySelector('.modal-price').textContent;
+            const productImage = modal.querySelector('.modal-image img').src;
+            const selectedSize = modal.querySelector('.size-option.selected')?.dataset.size || 'L';
+            
+            // Create product object
+            const product = {
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1,
+                size: selectedSize
+            };
+            
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+            
+            // Check if product already exists in cart
+            const existingProductIndex = cart.findIndex(item => item.name === productName);
+            
+            if (existingProductIndex > -1) {
+                // Increase quantity if product exists
+                cart[existingProductIndex].quantity++;
+                alert(`${productName} quantity increased in cart!`);
+            } else {
+                // Add new product to cart
+                cart.push(product);
+                alert(`${productName} added to cart!`);
+            }
+            
+            // Save updated cart to localStorage
+            localStorage.setItem('timelessCart', JSON.stringify(cart));
+        });
+    });
+    
+    // Also handle cart icon clicks on cards
+    const cartIcons = document.querySelectorAll('.cart-small');
+    cartIcons.forEach((icon) => {
+        icon.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Get product info from the card
+            const card = this.closest('.card');
+            const productName = card.querySelector('.title').textContent;
+            const productPrice = card.querySelector('.price').textContent;
+            const productImage = card.querySelector('.thumb img').src;
+            
+            const product = {
+                name: productName,
+                price: productPrice,
+                image: productImage,
+                quantity: 1,
+                size: 'L' // Default size when added directly from card
+            };
+            
+            let cart = JSON.parse(localStorage.getItem('timelessCart')) || [];
+            const existingProductIndex = cart.findIndex(item => item.name === productName);
+            
+            if (existingProductIndex > -1) {
+                cart[existingProductIndex].quantity++;
+                alert(`${productName} quantity increased in cart!`);
+            } else {
+                cart.push(product);
+                alert(`${productName} added to cart!`);
+            }
+            
+            localStorage.setItem('timelessCart', JSON.stringify(cart));
+        });
+    });
+});
+</script>
+</body>
+</html>
+</body>
+</html>
